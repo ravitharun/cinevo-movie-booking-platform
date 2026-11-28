@@ -19,7 +19,7 @@ function WelcomePage() {
     {
       title: "Customer",
       subtitle: "Enjoy the movies",
-      isdeveloped: false,
+      isdeveloped: true,
       description:
         "Discover the latest movies, explore theatres, book your favourite seats and enjoy an unforgettable cinema experience.",
       icon: <FaTicketAlt />,

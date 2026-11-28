@@ -20,6 +20,9 @@ import Revenue from './Components/AdminComponents/Revenue.tsx';
 import PlatformAdminDashboard from './Components/PlatFormAdminComponents/PlatformAdminDashboard.tsx';
 import RoleProtectedRoute from './Components/RoleProtectedRoute.tsx';
 import Unauthorized from './Components/unauthorized.tsx';
+import Test from './Components/UserComponents/Test.tsx';
+import UserSignup from './Components/UserComponents/UserSignup.tsx';
+import UserSignin from './Components/UserComponents/UserSignin.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
@@ -29,6 +32,9 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/' element=
 
           {<App />}></Route>
+        <Route path='/Test' element=
+
+          {<Test />}></Route>
         <Route path='/unauthorized' element=
 
           {<Unauthorized />}></Route>
@@ -38,7 +44,7 @@ createRoot(document.getElementById('root')!).render(
 
 
         {/* PAdmin Routes*/}
-        <Route element={<RoleProtectedRoute allowedRoles={["PAdmin"]} />}>
+        <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
           <Route path='/PlatformAdminDashboard' element={<PlatformAdminDashboard></PlatformAdminDashboard>} ></Route>
         </Route>
 
@@ -47,7 +53,10 @@ createRoot(document.getElementById('root')!).render(
 
 
         {/* User Routes */}
-
+        <Route path='/user/login' element={<UserSignin />} />
+        <Route path='/user/register' element={<UserSignup />} />
+        <Route path='/admin/login' element={<AdminLogin />} />
+        <Route path='/admin/signup' element={<AdminSignUp />} />
 
         {/* Admin Routes */}
         <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>

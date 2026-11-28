@@ -24,9 +24,9 @@ public class UserServices {
 
     @Autowired
     JwtService jwt;
+
     // @Autowired
     // UserSigninDto userSigninDto;
-
     // new account creation
     public ResponseEntity<Map<String, Object>> SingUp(UserSingupDto userSingup) {
         Map<String, Object> m = new HashMap<>();
@@ -86,6 +86,7 @@ public class UserServices {
             List<UserEntity> u = userRepostry.findByUseremail(useremail);
             UserSingupDto user_login = new UserSingupDto();
             if (u.size() <= 0) {
+
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
             }
             boolean isMatch = passwordHash.Password_hash().matches(
@@ -111,6 +112,9 @@ public class UserServices {
 
             }
             System.err.println("no user");
+            m.put("messsage", "Invalid Credtails ");
+
+            m.put("status", 401);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(m);
         } catch (Exception e) {
             System.err.println(e.getMessage());
