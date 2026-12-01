@@ -11,6 +11,10 @@ import {
     Sparkles,
 } from "lucide-react";
 import AuthLayout from "./Auth/AuthLayout";
+import axios from "axios";
+import { axiosInstance } from "../../Services/AdminServices";
+import toast, { Toaster } from "react-hot-toast";
+import { ValidEmail } from "./vaildEmail";
 
 type SignupForm = {
     fullName: string;
@@ -92,20 +96,52 @@ function UserSignup() {
         event.preventDefault();
 
         if (!validate()) return;
+        console.log(!ValidEmail(form.email))
+        if (!ValidEmail(form.email)) {
 
+
+
+            return toast.error("Invalid email ")
+        }
+
+        const toastId = toast.loading("Logging in...");
         try {
             setIsLoading(true);
 
-            // Replace this with your real signup API request.
-            await new Promise((resolve) => setTimeout(resolve, 1400));
+            const userSingup = {
+                "Full_anme": form.fullName,
+                "MobileNumber": form.phone,
+                "email": form.email,
+                "passwoard": form.password,
+                "Role": "User"
 
-            console.log("Signup data:", {
-                fullName: form.fullName,
-                email: form.email,
-                phone: form.phone,
-            });
-        } finally {
+            }
+
+            const response = await axiosInstance.post("/user/singup", userSingup)
+            console.log(response)
+            if (response.status == 200) {
+
+
+
+                toast.success("Account Created ...", { id: toastId });
+
+
+                return setTimeout(() => {
+                    window.location.href = "/user/login"
+                }, 2000);
+            }
+        }
+
+        catch (error: any) {
+            console.log(error.response.data?.message)
+            if (error.status == 400) {
+                return toast.error(`Account Creation failed : ${error.response.data?.message || 'server error'} `, { id: toastId });
+            }
+            toast.error('server error ', { id: toastId });
+        }
+        finally {
             setIsLoading(false);
+
         }
     };
 
@@ -120,6 +156,7 @@ function UserSignup() {
 
     return (
         <AuthLayout>
+            <Toaster></Toaster>
             <div className="w-full">
                 {/* Heading */}
                 <div className="mb-7 text-center sm:mb-8">

@@ -10,15 +10,19 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.pratice.User_Services.Config.Password;
+import com.pratice.User_Services.DTO.AdminSingupDto;
 import com.pratice.User_Services.DTO.UserSingupDto;
 import com.pratice.User_Services.Entity.UserEntity;
+import com.pratice.User_Services.Repositry.AdminRepostry;
 import com.pratice.User_Services.Repositry.UserRepostry;
 
 @Service
 public class UserServices {
 
     @Autowired
-    public UserRepostry userRepostry;
+    public AdminRepostry userRepostry;
+    @Autowired
+    public UserRepostry UserRepostry;
     @Autowired
     public Password passwordHash;
 
@@ -28,19 +32,46 @@ public class UserServices {
     // @Autowired
     // UserSigninDto userSigninDto;
     // new account creation
-    public ResponseEntity<Map<String, Object>> SingUp(UserSingupDto userSingup) {
+    public ResponseEntity<Map<String, Object>> SingUp(AdminSingupDto userSingup) {
         Map<String, Object> m = new HashMap<>();
         try {
-            if (userSingup.getEmail() == null || userSingup.getCity() == null ||
-                    userSingup.getFull_anme() == null
-                    || Long.toString(userSingup.getMobileNumber()) == null ||
-                    userSingup.getRole() == null
-                    || userSingup.getPasswoard() == null || userSingup.getState() == null
-                    || userSingup.getTheatreAddress() == null || userSingup.getTheatreName() == null) {
 
-                m.put("message", "Fill the required Feilds");
-                m.put("status", HttpStatus.BAD_REQUEST);
+            // if Role is Null
+            if (userSingup.getRole() == null) {
+
+                m.put("message", "Mssing the Required feilds .");
+                m.put("status", HttpStatus.NOT_ACCEPTABLE);
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(m);
+            }
+
+            else {
+                // input Admin Singup validation
+                if (userSingup.getRole() == "Admin") {
+                    if (userSingup.getEmail() == null || userSingup.getCity() == null ||
+                            userSingup.getFull_anme() == null
+                            || Long.toString(userSingup.getMobileNumber()) == null ||
+                            userSingup.getRole() == null
+                            || userSingup.getPasswoard() == null || userSingup.getState() == null
+                            || userSingup.getTheatreAddress() == null || userSingup.getTheatreName() == null) {
+
+                        m.put("message", "Fill the required Feilds");
+                        m.put("status", HttpStatus.BAD_REQUEST);
+                        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(m);
+                    } else {
+
+                        // input validation for user
+                        if (userSingup.getEmail() == null ||
+                                userSingup.getFull_anme() == null
+                                || Long.toString(userSingup.getMobileNumber()) == null ||
+                                userSingup.getRole() == null
+                                || userSingup.getPasswoard() == null) {
+
+                            m.put("message", "Fill the required Feilds");
+                            m.put("status", HttpStatus.BAD_REQUEST);
+                            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(m);
+                        }
+                    }
+                }
             }
 
             List<UserEntity> u = userRepostry.findByUseremail(userSingup.getEmail());
@@ -52,6 +83,22 @@ public class UserServices {
             }
             UserEntity user = new UserEntity();
             String userPasswrod_hash = passwordHash.Password_hash().encode(userSingup.getPasswoard());
+            // user Singup data
+            if (userSingup.getRole() == "User") {
+                UserSingupDto USER = new UserSingupDto();
+
+                USER.setEmail(userSingup.getEmail());
+                USER.setFull_anme(userSingup.getFull_anme());
+                USER.setMobileNumber(userSingup.getMobileNumber());
+                USER.setRole(userSingup.getRole());
+                USER.setPasswoard(userPasswrod_hash);
+                user = userRepostry.save(user);
+                m.put("message", "User registered successfully");
+                m.put("status", HttpStatus.OK);
+                m.put("user", USER);
+
+                return ResponseEntity.status(HttpStatus.OK).body(m);
+            }
             user.setUseremail(userSingup.getEmail());
             user.setCity(userSingup.getCity());
             user.setUsername(userSingup.getFull_anme());
@@ -63,7 +110,7 @@ public class UserServices {
             user.setState(userSingup.getState());
 
             user = userRepostry.save(user);
-            m.put("message", "User registered successfully");
+            m.put("message", "Admin registered successfully");
             m.put("status", HttpStatus.OK);
             m.put("user", user);
 
@@ -84,7 +131,7 @@ public class UserServices {
         System.err.println(useremail);
         try {
             List<UserEntity> u = userRepostry.findByUseremail(useremail);
-            UserSingupDto user_login = new UserSingupDto();
+            AdminSingupDto user_login = new AdminSingupDto();
             if (u.size() <= 0) {
 
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);

@@ -13,8 +13,6 @@ function App() {
     const test = () => {
       let user_role = JSON.parse(userInfo)?.Role;
 
-      // 
-      // alert(user_role)
 
 
       if (user_role == "user" || user_role == "User") {
@@ -24,10 +22,7 @@ function App() {
         console.log('redirect to /admin.dashboard')
         return navigate("/admin/Dashboard")
       }
-      else {
-        return navigate("/admin/Dashboard")
 
-      }
     }
     test()
   }, [userInfo])

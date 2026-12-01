@@ -12,6 +12,7 @@ import {
 import AuthLayout from "./Auth/AuthLayout";
 import toast, { Toaster } from "react-hot-toast";
 import { axiosInstance } from "../../Services/AdminServices";
+import { ValidEmail } from "./vaildEmail";
 
 function UserSignin() {
 
@@ -26,14 +27,16 @@ function UserSignin() {
             return toast.error("fill the required feilds")
         }
 
-        const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
 
-        if (!gmailRegex.test(userEmail)) {
-
+        if (!ValidEmail(userEmail)) {
 
 
-            return toast.error("Invalid email")
+
+            return toast.error("Invalid email test")
         }
+
+
+
         const toastId = toast.loading("Logging in...");
 
 
@@ -54,7 +57,7 @@ function UserSignin() {
             }
 
         } catch (error: any) {
-            console.log(error?.response.data.messsage)
+            console.log(error?.response)
             if (error.status == 401) {
                 return toast.error(`Login failed : ${error?.response.data.messsage || 'server error'} `, { id: toastId });
             }
