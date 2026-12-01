@@ -48,11 +48,14 @@ function UserSignin() {
                     "Role": "User"
                 }
             })
-            // console.log(response?.status==200)
+
             if (response?.status == 200) {
 
+                toast.success('Login success ', { id: toastId });
+                sessionStorage.setItem("toekn", response.data.token)
+                localStorage.setItem("user", JSON.stringify(response.data.data))
 
-                return toast.success('Login success ', { id: toastId });
+                return window.location.href = "/Test"
 
             }
 
