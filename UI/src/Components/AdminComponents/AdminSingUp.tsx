@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
-import { axiosInstance } from "../../Services/AdminServices";
+// import { axiosInstance } from "../../Services/AdminServices";
 import axios from "axios";
 
 function AdminSignUp() {

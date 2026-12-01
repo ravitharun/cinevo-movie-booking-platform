@@ -6,7 +6,7 @@ import type { RootState } from '../../Store/store';
 import { useSelector } from 'react-redux';
 import PageReload from '../PageReload';
 import toast, { Toaster } from 'react-hot-toast';
-import { axiosInstance } from '../../Services/AdminServices';
+// import { axiosInstance } from '../../Services/AdminServices';
 
 import {
     // Building2,

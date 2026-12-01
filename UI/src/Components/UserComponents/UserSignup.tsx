@@ -11,7 +11,7 @@ import {
     Sparkles,
 } from "lucide-react";
 import AuthLayout from "./Auth/AuthLayout";
-import axios from "axios";
+// import axios from "axios";
 import { axiosInstance } from "../../Services/AdminServices";
 import toast, { Toaster } from "react-hot-toast";
 import { ValidEmail } from "./vaildEmail";
