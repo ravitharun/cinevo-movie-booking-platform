@@ -440,7 +440,6 @@ function Booking() {
                             </p>
                         </div>
                     </div>
-
                     <button className="bg-white text-gray-900 hover:bg-gray-200 px-5 py-3 rounded-xl text-sm font-semibold transition whitespace-nowrap" onClick={() =>
                         toast.success("Contact Support – Coming Soon!", {
                             style: {
