@@ -1,5 +1,4 @@
 
-import React from "react";
 import {
     FaMapMarkerAlt,
     FaSearch,
@@ -12,7 +11,6 @@ import {
     FaLocationArrow,
     FaChevronRight,
     FaHeart,
-    FaRegClock
 } from "react-icons/fa";
 
 import Footer from "../../Components/UserComponents/Footer";

@@ -1,5 +1,4 @@
 
-import React from "react";
 import {
     FaTicketAlt,
     FaFilm,
@@ -9,14 +8,14 @@ import {
     FaChair,
     FaRupeeSign,
     FaCheckCircle,
-    FaTimesCircle,
+
     FaDownload,
     FaArrowRight,
     FaSearch,
     FaHistory,
-    FaUsers,
+
     FaReceipt,
-    FaStar
+
 } from "react-icons/fa";
 
 import Footer from "../../Components/UserComponents/Footer";

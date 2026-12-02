@@ -1,5 +1,5 @@
 
-import React from "react";
+// import React from "react";
 import {
     FaUsers,
     FaUserPlus,
@@ -19,7 +19,7 @@ import {
     FaCheckCircle,
     FaStar,
     FaLink,
-    FaTimes
+    // FaTimes
 } from "react-icons/fa";
 
 import Footer from "../../Components/UserComponents/Footer";
@@ -442,8 +442,8 @@ function UserGroupBooking() {
                                             </div>
 
                                             <span className={`text-[10px] px-2.5 py-1 rounded-full whitespace-nowrap ${group.status === "Open"
-                                                    ? "bg-emerald-500/10 text-emerald-400"
-                                                    : "bg-orange-500/10 text-orange-400"
+                                                ? "bg-emerald-500/10 text-emerald-400"
+                                                : "bg-orange-500/10 text-orange-400"
                                                 }`}>
                                                 {group.status}
                                             </span>
