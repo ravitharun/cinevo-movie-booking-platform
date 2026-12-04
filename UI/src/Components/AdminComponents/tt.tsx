@@ -7,16 +7,16 @@ import {
     FiFilm
 } from "react-icons/fi";
 
-interface Theatre {
-    location: string;
-    name: string;
-    screens: number;
-    status: string;
-}
+// interface Theatre {
+//     location: string;
+//     name: string;
+//     screens: number;
+//     status: string;
+// }
 
-interface Props {
-    ManageManageTheatre: Theatre | null;
-}
+// interface Props {
+//     ManageManageTheatre: Theatre | null;
+// }
 
 function TheatreManagement({
     ManageManageTheatre,

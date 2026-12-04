@@ -42,7 +42,7 @@ function AdminLogin() {
 
         const toastId = toast.loading("Logging in...");
         try {
-            // toast.loading("Logining")
+
 
             setLoading(true)
             const response = await axiosInstance.get("/user/Singin", {

@@ -6,20 +6,8 @@ public class UserSingupDto {
     private String Full_anme;
     private long MobileNumber;
     private String email;
-    private String TheatreName;
-    private String city;
-    private String State;
-    private String TheatreAddress;
     private String passwoard;
     private String Role;
-
-    public String getRole() {
-        return Role;
-    }
-
-    public void setRole(String role) {
-        Role = role;
-    }
 
     public long getUserid() {
         return Userid;
@@ -53,44 +41,20 @@ public class UserSingupDto {
         this.email = email;
     }
 
-    public String getTheatreName() {
-        return TheatreName;
-    }
-
-    public void setTheatreName(String theatreName) {
-        TheatreName = theatreName;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
-    }
-
-    public String getState() {
-        return State;
-    }
-
-    public void setState(String state) {
-        State = state;
-    }
-
-    public String getTheatreAddress() {
-        return TheatreAddress;
-    }
-
-    public void setTheatreAddress(String theatreAddress) {
-        TheatreAddress = theatreAddress;
-    }
-
     public String getPasswoard() {
         return passwoard;
     }
 
     public void setPasswoard(String passwoard) {
         this.passwoard = passwoard;
+    }
+
+    public String getRole() {
+        return Role;
+    }
+
+    public void setRole(String role) {
+        Role = role;
     }
 
 }

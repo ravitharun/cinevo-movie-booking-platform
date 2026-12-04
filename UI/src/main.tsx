@@ -20,6 +20,13 @@ import Revenue from './Components/AdminComponents/Revenue.tsx';
 import PlatformAdminDashboard from './Components/PlatFormAdminComponents/PlatformAdminDashboard.tsx';
 import RoleProtectedRoute from './Components/RoleProtectedRoute.tsx';
 import Unauthorized from './Components/unauthorized.tsx';
+import Test from './Components/UserComponents/UserHome.tsx';
+import UserSignup from './Components/UserComponents/UserSignup.tsx';
+import UserSignin from './Components/UserComponents/UserSignin.tsx';
+import UserMovies from './Pages/UsersPages/UserMovies.tsx';
+import Theater from './Pages/UsersPages/Theater.tsx';
+import UserGroupBooking from './Pages/UsersPages/UserGroupBooking.tsx';
+import Booking from './Pages/UsersPages/Booking.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
@@ -29,6 +36,31 @@ createRoot(document.getElementById('root')!).render(
         <Route path='/' element=
 
           {<App />}></Route>
+        <Route path='/explore/home' element=
+
+          {<Test />}></Route>
+        <Route path='/explore/Movies' element=
+
+          {<UserMovies />}></Route>
+        <Route path='/explore/Theatres' element=
+
+          {<Theater />}></Route>
+        <Route path='/GroupBooking' element=
+
+          {<UserGroupBooking />}></Route>
+        <Route path='/Booking' element=
+
+          {<Booking />}></Route>
+
+
+
+
+
+
+
+
+
+
         <Route path='/unauthorized' element=
 
           {<Unauthorized />}></Route>
@@ -38,7 +70,7 @@ createRoot(document.getElementById('root')!).render(
 
 
         {/* PAdmin Routes*/}
-        <Route element={<RoleProtectedRoute allowedRoles={["PAdmin"]} />}>
+        <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
           <Route path='/PlatformAdminDashboard' element={<PlatformAdminDashboard></PlatformAdminDashboard>} ></Route>
         </Route>
 
@@ -46,8 +78,11 @@ createRoot(document.getElementById('root')!).render(
 
 
 
-        {/* User Routes */}
-
+        {/* Login Routes */}
+        <Route path='/user/login' element={<UserSignin />} />
+        <Route path='/user/register' element={<UserSignup />} />
+        <Route path='/admin/login' element={<AdminLogin />} />
+        <Route path='/admin/signup' element={<AdminSignUp />} />
 
         {/* Admin Routes */}
         <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>

@@ -5,7 +5,7 @@ import {
     FiFilm,
     FiUsers,
     FiUserCheck,
-    FiMapPin,
+    // FiMapPin,
     FiMenu,
     FiX,
     FiSearch,
@@ -13,9 +13,9 @@ import {
     FiChevronRight,
     FiEye,
     FiCalendar,
-    FiDollarSign,
-    FiTrendingUp,
-    FiMonitor
+    // FiDollarSign,
+    // FiTrendingUp,
+    // FiMonitor
 } from "react-icons/fi";
 
 const theatres = [
