@@ -15,6 +15,9 @@ import {
 import UserRoleNavbar from "./UserRoleNavbar";
 import { GetCurrDate } from "./Date";
 import Footer from "./Footer";
+import axios from "axios";
+
+
 
 const recentlyViewed = [
     {
@@ -105,11 +108,48 @@ const stats = [
     }
 ];
 
+
 function UserHome() {
     const [selectedMovie, setSelectedMovie] = useState<any>(null);
 
+    const [isFetchLoading, setisFetchLoading] = useState<boolean>(false)
+    console.log(isFetchLoading + "isFetchLoadingisFetchLoadingisFetchLoading")
+    const handelGetLivelocation = async () => {
+
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const lat = position.coords.latitude;
+                    const long = position.coords.longitude;
+                    try {
+                        setisFetchLoading(true)
+                        const response = await axios.get(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${long}&localityLanguage=en`)
+
+                        console.log(response);
+                        if (response.status == 200) {
+
+                            setisFetchLoading(false)
+                        }
+                    } catch (error) {
+                        // setisFetchLoading(false)
+
+                    }
+                },
+                (error) => {
+                    console.error("Error getting location:", error.message);
+                }
+            );
+        } else {
+            console.log("Geolocation is not supported by this browser.");
+        }
+    }
+
     return (
         <>
+
+
+
+
             <div className="min-h-screen bg-[#10111a] text-white">
                 <UserRoleNavbar />
 
@@ -125,6 +165,8 @@ function UserHome() {
                             <h1 className="text-2xl sm:text-3xl font-bold">
                                 Welcome back, <span className="text-violet-400">Tharun!</span>
                             </h1>
+                            <br />
+                            <button onClick={handelGetLivelocation}>GetLiveLocation(Testing)</button>
 
                             <p className="text-gray-400 text-sm mt-2">
                                 Your next movie experience is just around the corner.
@@ -357,8 +399,10 @@ function UserHome() {
                 )}
                 <Footer></Footer>
             </div>
-
         </>
+
+
+
 
     );
 }
