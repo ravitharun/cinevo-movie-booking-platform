@@ -67,7 +67,7 @@ function UserRoleNavbar() {
                             </div>
 
                             <span className="text-xl sm:text-2xl font-black text-white tracking-wider">
-                                CINE<span className="text-violet-400">VO</span> - {islocationpoup ? "true" : "false"}
+                                CINE<span className="text-violet-400">VO</span>
                             </span>
                         </button>
 
