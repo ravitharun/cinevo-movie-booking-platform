@@ -5,6 +5,7 @@
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../Store/store";
 import { Setnavigation } from "../Store/Navigation";
+import { userInfo } from "../Services/Tokeservices";
 
 // const PageReoloadpath = () => {
 
@@ -48,9 +49,10 @@ function PageReload() {
     const dispatch = useDispatch<AppDispatch>();
 
     // console.log(window.location.pathname.split("/")[2])
-    const role = 'admin'
+    const role = JSON.parse(userInfo)?.Role;
+
     const Test = () => {
-        if (role == "admin") {
+        if (role == "Admin") {
             console.log("user role is admin")
 
             return dispatch(Setnavigation(window.location.pathname.split("/")[2]))
@@ -64,7 +66,8 @@ function PageReload() {
         else {
             console.log("Role is User")
             dispatch(Setnavigation(window.location.pathname))
-            return console.log(window.location.pathname)
+             console.log(window.location.pathname+"page reload tsx")
+             return
         }
     }
 

@@ -12,16 +12,27 @@ import {
     FaMapMarkerAlt,
 
 } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import LocationList from "../LocationList";
+import type { RootState } from "../../Store/store";
+import { useDispatch, useSelector } from "react-redux";
+import type { AppDispatch } from "recharts/types/state/store";
+import { Setnavigation } from "../../Store/Navigation";
+import PageReload from "../PageReload";
 
 function UserRoleNavbar() {
+    const count = useSelector((state: RootState) => state.counter);
+    const activePage: any = count.Navigation_page
+    console.log(activePage + " activePage userRolenavbar")
+    const dispatch = useDispatch<AppDispatch>();
+
+
     const [active, setActive] = useState("home");
     const [mobileOpen, setMobileOpen] = useState(false);
     const [location, setLocation] = useState("Bengaluru");
 
     const navItems = [
-        { id: "home", label: "Home", icon: FaHome, path: "/explore/home" },
+        { id: "Home", label: "Home", icon: FaHome, path: "/explore/home" },
         { id: "movies", label: "Movies", icon: FaFilm, path: "/explore/Movies" },
         { id: "theatres", label: "Theatres", icon: FaTheaterMasks, path: "/explore/Theatres" },
         { id: "groups", label: "Group Booking", icon: FaUsers, path: "/GroupBooking" },
@@ -42,8 +53,20 @@ function UserRoleNavbar() {
         setislocationpoup((prev) => !prev)
     }
 
+    const redirect = useNavigate();
+    const HandelRedirect = (page: any, route: any, e: any) => {
+
+        e.preventDefault()
+
+        dispatch(Setnavigation(page));
+
+        redirect(route)
+
+
+    }
     return (
         <>
+        <PageReload></PageReload>
 
             {islocationpoup && <>
                 <LocationList islocationpoup={islocationpoup} onclose={() => setislocationpoup(false)} />
@@ -75,26 +98,27 @@ function UserRoleNavbar() {
                         <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
                             {navItems.map((item) => {
                                 const Icon = item.icon;
-                                const isActive = active === item.id;
+                                // const isActive = item.label === activePage
 
                                 return (
-                                    <Link to={item.path}>
-                                        <button
-                                            key={item.id}
+                                    // <Link to={item.path}>
+                                    <button
+                                        key={item.id}
 
-                                            className={`relative flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${isActive
-                                                ? "text-violet-400 bg-violet-500/10"
-                                                : "text-gray-400 hover:text-white hover:bg-white/5"
-                                                }`}
-                                        >
-                                            <Icon className="text-base" />
-                                            <span>{item.label}</span>
+                                        className={`relative flex items-center gap-2 px-3 xl:px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${item.label === activePage
+                                            ? "text-violet-400 bg-violet-500/10"
+                                            : "text-gray-400 hover:text-white hover:bg-white/5"
+                                            }`}
+                                        onClick={(e) => HandelRedirect(item.label, item.path, e)}
+                                    >
+                                        <Icon className="text-base" />
+                                        <span>{item.label} </span>
 
-                                            {isActive && (
-                                                <span className="absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-violet-500" />
-                                            )}
-                                        </button>
-                                    </Link>
+                                        {item.label === activePage && (
+                                            <span className="absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-violet-500" />
+                                        )}
+                                    </button>
+                                    // </Link>
                                 );
                             })}
                         </nav>

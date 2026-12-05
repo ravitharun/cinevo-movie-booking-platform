@@ -43,7 +43,6 @@ function AdminDashBoard() {
     // const [search, __] = useState("");
     const count = useSelector((state: RootState) => state.counter);
     const activePage_Redux: any = count.Navigation_page
-    console.log(activePage_Redux + "activePage_Redux")
     // Dummy Dashboard Data
     const stats = [
         {
