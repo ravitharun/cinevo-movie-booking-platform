@@ -23,8 +23,7 @@ const counterSlice = createSlice({
 
         },
         Setnavigation: (state, action) => {
-            console.log(action.payload + "name store")
-            state.Navigation_page = action?.payload || action?.payload?.name || window.location.pathname.split("/")[2];
+            state.Navigation_page = action?.payload?.name || window.location.pathname.split("/")[2];
         },
 
 

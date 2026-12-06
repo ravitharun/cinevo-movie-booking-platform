@@ -1,113 +1,120 @@
-import { createRoot } from 'react-dom/client'
-import './index.css'
+import { lazy, Suspense } from 'react';
+import { Provider } from 'react-redux';
+import { store } from './Store/store';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import PageLoader from './Components/PageLoader';
+import App from './App';
+import RoleProtectedRoute from './Components/RoleProtectedRoute';
+import Unauthorized from './Components/unauthorized';
+import NotFound from './Components/AdminComponents/PageNotFound';
+import { createRoot } from 'react-dom/client';
+import "./index.css"
+const AdminLogin = lazy(() => import('./Components/AdminComponents/AdminLogin'));
+const AdminSignUp = lazy(() => import('./Components/AdminComponents/AdminSingUp'));
+const AdminDashBoard = lazy(() => import('./Components/AdminComponents/AdminDashBoard'));
 
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import AdminLogin from './Components/AdminComponents/AdminLogin.tsx';
-import AdminSignUp from './Components/AdminComponents/AdminSingUp.tsx';
-import AdminDashBoard from './Components/AdminComponents/AdminDashBoard.tsx';
-import App from './App.tsx';
-import { store } from './Store/store.ts';
-import { Provider } from "react-redux";
-import Admin_Theatres from './Components/AdminComponents/Admin_Theatres.tsx';
-import NotFound from './Components/AdminComponents/PageNotFound.tsx';
-import TheatreApprovalRequest from './Components/AdminComponents/TheatreApprovalRequest .tsx';
-import Screens from './Components/AdminComponents/AdminScreens.tsx';
-import AdminMovies from './Components/AdminComponents/AdminMovies.tsx';
-import Shows from './Components/AdminComponents/Shows.tsx';
-import Bookings from './Components/AdminComponents/Bookings.tsx';
-import Customers from './Components/AdminComponents/Customers.tsx';
-import Revenue from './Components/AdminComponents/Revenue.tsx';
-import PlatformAdminDashboard from './Components/PlatFormAdminComponents/PlatformAdminDashboard.tsx';
-import RoleProtectedRoute from './Components/RoleProtectedRoute.tsx';
-import Unauthorized from './Components/unauthorized.tsx';
-import Test from './Components/UserComponents/UserHome.tsx';
-import UserSignup from './Components/UserComponents/UserSignup.tsx';
-import UserSignin from './Components/UserComponents/UserSignin.tsx';
-import UserMovies from './Pages/UsersPages/UserMovies.tsx';
-import Theater from './Pages/UsersPages/Theater.tsx';
-import UserGroupBooking from './Pages/UsersPages/UserGroupBooking.tsx';
-import Booking from './Pages/UsersPages/Booking.tsx';
+const Admin_Theatres = lazy(() => import('./Components/AdminComponents/Admin_Theatres'));
+const TheatreApprovalRequest = lazy(() => import('./Components/AdminComponents/TheatreApprovalRequest '));
+const Screens = lazy(() => import('./Components/AdminComponents/AdminScreens'));
+const AdminMovies = lazy(() => import('./Components/AdminComponents/AdminMovies'));
+const Shows = lazy(() => import('./Components/AdminComponents/Shows'));
+const Bookings = lazy(() => import('./Components/AdminComponents/Bookings'));
+const Customers = lazy(() => import('./Components/AdminComponents/Customers'));
+const Revenue = lazy(() => import('./Components/AdminComponents/Revenue'));
+
+const PlatformAdminDashboard = lazy(() => import('./Components/PlatFormAdminComponents/PlatformAdminDashboard'));
+
+const Test = lazy(() => import('./Components/UserComponents/UserHome'));
+const UserSignup = lazy(() => import('./Components/UserComponents/UserSignup'));
+const UserSignin = lazy(() => import('./Components/UserComponents/UserSignin'));
+
+const UserMovies = lazy(() => import('./Pages/UsersPages/UserMovies'));
+const Theater = lazy(() => import('./Pages/UsersPages/Theater'));
+const UserGroupBooking = lazy(() => import('./Pages/UsersPages/UserGroupBooking'));
+const Booking = lazy(() => import('./Pages/UsersPages/Booking'));
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
 
     <BrowserRouter>
-      <Routes >
-        <Route path='/' element=
+      <Suspense fallback={<PageLoader />}>
 
-          {<App />}></Route>
-        <Route path='/explore/home' element=
+        <Routes >
+          <Route path='/' element=
 
-          {<Test />}></Route>
-        <Route path='/explore/Movies' element=
+            {<App />}></Route>
+          <Route path='/explore/home' element=
 
-          {<UserMovies />}></Route>
-        <Route path='/explore/Theatres' element=
+            {<Test />}></Route>
+          <Route path='/explore/Movies' element=
 
-          {<Theater />}></Route>
-        <Route path='/GroupBooking' element=
+            {<UserMovies />}></Route>
+          <Route path='/explore/Theatres' element=
 
-          {<UserGroupBooking />}></Route>
-        <Route path='/Booking' element=
+            {<Theater />}></Route>
+          <Route path='/user/GroupBooking' element=
 
-          {<Booking />}></Route>
+            {<UserGroupBooking />}></Route>
+          <Route path='/user/Booking' element=
 
-
-
-
+            {<Booking />}></Route>
 
 
 
 
 
 
-        <Route path='/unauthorized' element=
-
-          {<Unauthorized />}></Route>
-        <Route path='*' element=
-
-          {<NotFound />}></Route>
-
-
-        {/* PAdmin Routes*/}
-        <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
-          <Route path='/PlatformAdminDashboard' element={<PlatformAdminDashboard></PlatformAdminDashboard>} ></Route>
-        </Route>
 
 
 
 
+          <Route path='/unauthorized' element=
 
-        {/* Login Routes */}
-        <Route path='/user/login' element={<UserSignin />} />
-        <Route path='/user/register' element={<UserSignup />} />
-        <Route path='/admin/login' element={<AdminLogin />} />
-        <Route path='/admin/signup' element={<AdminSignUp />} />
+            {<Unauthorized />}></Route>
+          <Route path='*' element=
 
-        {/* Admin Routes */}
-        <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
+            {<NotFound />}></Route>
 
-          <Route path='/admin/Dashboard' element={<AdminDashBoard />} />
 
-          <Route path='/admin/Theatres' element={<Admin_Theatres />} />
+          {/* PAdmin Routes*/}
+          <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
+            <Route path='/PlatformAdminDashboard' element={<PlatformAdminDashboard></PlatformAdminDashboard>} ></Route>
+          </Route>
 
-          <Route path='/admin/TheatreApprovalStatus' element={<TheatreApprovalRequest />} />
 
-          <Route path='/admin/Screens' element={<Screens />} />
 
-          <Route path='/admin/Movies' element={<AdminMovies />} />
 
-          <Route path='/admin/Shows' element={<Shows />} />
 
-          <Route path='/admin/Bookings' element={<Bookings />} />
+          {/* Login Routes */}
+          <Route path='/user/login' element={<UserSignin />} />
+          <Route path='/user/register' element={<UserSignup />} />
+          <Route path='/admin/login' element={<AdminLogin />} />
+          <Route path='/admin/signup' element={<AdminSignUp />} />
 
-          <Route path='/admin/Customers' element={<Customers />} />
+          {/* Admin Routes */}
+          <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
 
-          <Route path='/admin/Revenue' element={<Revenue />} />
+            <Route path='/admin/Dashboard' element={<AdminDashBoard />} />
 
-        </Route>
-      </Routes>
+            <Route path='/admin/Theatres' element={<Admin_Theatres />} />
 
+            <Route path='/admin/TheatreApprovalStatus' element={<TheatreApprovalRequest />} />
+
+            <Route path='/admin/Screens' element={<Screens />} />
+
+            <Route path='/admin/Movies' element={<AdminMovies />} />
+
+            <Route path='/admin/Shows' element={<Shows />} />
+
+            <Route path='/admin/Bookings' element={<Bookings />} />
+
+            <Route path='/admin/Customers' element={<Customers />} />
+
+            <Route path='/admin/Revenue' element={<Revenue />} />
+
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter >
   </Provider>
 
