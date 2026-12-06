@@ -33,6 +33,7 @@ public class UserController {
     @GetMapping("/")
 
     public String TESTSERVER() {
+        System.err.println("USER SERVICES API CALL LOGS");
 
         return "Server is Running (userServices)";
     }
