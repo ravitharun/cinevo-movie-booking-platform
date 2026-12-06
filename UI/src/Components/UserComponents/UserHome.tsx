@@ -147,9 +147,6 @@ function UserHome() {
     return (
         <>
 
-
-
-
             <div className="min-h-screen bg-[#10111a] text-white">
                 <UserRoleNavbar />
 
