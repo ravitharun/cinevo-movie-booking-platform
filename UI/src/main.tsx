@@ -35,7 +35,6 @@ const Booking = lazy(() => import('./Pages/UsersPages/Booking'));
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
-
     <BrowserRouter>
       <Suspense fallback={<PageLoader />}>
 
