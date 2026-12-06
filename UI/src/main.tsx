@@ -40,27 +40,29 @@ createRoot(document.getElementById('root')!).render(
       <Suspense fallback={<PageLoader />}>
 
         <Routes >
-          <Route path='/' element=
+          <Route element={<RoleProtectedRoute allowedRoles={["User"]} />}>
+            <Route path='/' element=
 
-            {<App />}></Route>
-          <Route path='/explore/home' element=
+              {<App />}></Route>
+            <Route path='/explore/home' element=
 
-            {<Test />}></Route>
-          <Route path='/explore/Movies' element=
+              {<Test />}></Route>
+            <Route path='/explore/Movies' element=
 
-            {<UserMovies />}></Route>
-          <Route path='/explore/Theatres' element=
+              {<UserMovies />}></Route>
+            <Route path='/explore/Theatres' element=
 
-            {<Theater />}></Route>
-          <Route path='/user/GroupBooking' element=
+              {<Theater />}></Route>
+            <Route path='/user/GroupBooking' element=
 
-            {<UserGroupBooking />}></Route>
-          <Route path='/user/Booking' element=
+              {<UserGroupBooking />}></Route>
+            <Route path='/user/Booking' element=
 
-            {<Booking />}></Route>
+              {<Booking />}></Route>
 
 
 
+          </Route>
 
 
 
