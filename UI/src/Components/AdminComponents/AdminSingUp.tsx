@@ -18,6 +18,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 // import { axiosInstance } from "../../Services/AdminServices";
 import axios from "axios";
+import { axiosInstance } from "../../Services/AdminServices";
 
 function AdminSignUp() {
   const [showPassword, setShowPassword] = useState(false);
@@ -71,7 +72,7 @@ function AdminSignUp() {
 
     try {
       setloadinresponse(true)
-      const response = await axios.post("http://localhost:8082/api/user/singup", userSingup)
+      const response = await axiosInstance.post("/user/singup", userSingup)
 
       alert(response.data.message)
       if (response.status == 201 || response.status == 200) {
