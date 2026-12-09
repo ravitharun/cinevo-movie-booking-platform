@@ -1,9 +1,7 @@
 import axios from "axios";
-import { token } from "./Tokeservices";
 
-console.log(token)
 export const axiosInstance = axios.create({
-    baseURL: "http://localhost:8082/api",
+    baseURL: import.meta.env.VITE_UserServices,
     headers: {
         "Content-Type": "application/json",
     },
