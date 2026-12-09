@@ -55,7 +55,7 @@ function UserSignin() {
                 sessionStorage.setItem("toekn", response.data.token)
                 localStorage.setItem("user", JSON.stringify(response.data.data))
 
-                return window.location.href = "/Test"
+                return window.location.href = "/explore/home"
 
             }
 
