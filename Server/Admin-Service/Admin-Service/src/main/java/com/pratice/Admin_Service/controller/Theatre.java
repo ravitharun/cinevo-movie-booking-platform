@@ -15,7 +15,7 @@ import com.pratice.Admin_Service.config.RestClientapi;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin("http://localhost:5173")
+@CrossOrigin(origins = { "http://localhost:5173", "https://cinevo-teal.vercel.app" })
 public class Theatre {
 
     @Autowired

@@ -23,7 +23,7 @@ import com.pratice.User_Services.Services.UserServices;
  */
 @RestController
 @RequestMapping("/api/user")
-@CrossOrigin("http://localhost:5173")
+@CrossOrigin(origins = { "http://localhost:5173", "https://cinevo-teal.vercel.app" })
 // @CrossOrigin("http://localhost:5173")
 public class UserController {
 
