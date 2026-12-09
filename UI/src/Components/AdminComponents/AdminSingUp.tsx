@@ -71,6 +71,7 @@ function AdminSignUp() {
 
     try {
       setloadinresponse(true)
+      alert(import.meta.env.VITE_UserServices)
       const response = await axiosInstance.post("/user/singup", userSingup)
 
       alert(response.data.message)
