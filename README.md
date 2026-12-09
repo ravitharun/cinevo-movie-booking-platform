@@ -58,7 +58,11 @@ flowchart LR
     Booking["Booking Service\nPort 8081"]
     Payment["Payment Service"]
     Ticket["Ticket Service"]
-    MySQL[("MySQL Database")]
+    UserDB[("User Database")]
+    AdminDB[("Admin Database")]
+    BookingDB[("Booking Database")]
+    PaymentDB[("Payment Database")]
+    TicketDB[("Ticket Database")]
 
     Browser --> UI
     UI -->|HTTP| Gateway
@@ -68,12 +72,14 @@ flowchart LR
     Gateway -. Planned routes .-> Payment
     Gateway -. Planned routes .-> Ticket
 
-    User --> MySQL
-    Admin --> MySQL
-    Booking --> MySQL
+    User --> UserDB
+    Admin --> AdminDB
+    Booking --> BookingDB
+    Payment --> PaymentDB
+    Ticket --> TicketDB
 ```
 
-The API gateway is the public entry point for client requests. Each backend service owns a separate responsibility and database schema or database according to the service configuration.
+The API gateway is the public entry point for client requests. Each backend service owns a separate responsibility and uses its own database, isolated from the databases of the other services.
 
 ## Technology Stack
 
@@ -216,7 +222,9 @@ The booking endpoints are currently development examples and are not yet part of
 
 ## Database Configuration
 
-The existing service configuration uses MySQL:
+The system follows a database-per-service architecture. Each service owns and accesses its own MySQL database; services should not share a database or access another service's database directly. This keeps each service's data isolated and independently manageable.
+
+The existing service configuration uses these databases:
 
 | Service         | Default Database   |
 | --------------- | ------------------ |
@@ -224,7 +232,15 @@ The existing service configuration uses MySQL:
 | Admin Service   | `Admin-Services`   |
 | Booking Service | `Booking-Services` |
 
-Create the database instances and configure the environment variables described below before starting the services.
+Create all three databases before starting the services. Configure each service with only the connection details for its own database:
+
+```sql
+CREATE DATABASE `UserServices`;
+CREATE DATABASE `Admin-Services`;
+CREATE DATABASE `Booking-Services`;
+```
+
+Configure each service to use only its own database with the environment variables below.
 
 Do not commit real database passwords, JWT secrets, payment credentials, or other secrets to this repository.
 
