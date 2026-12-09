@@ -30,6 +30,14 @@ public class UserController {
     @Autowired
     public UserServices userServices;
 
+    @GetMapping("/")
+
+    public String TESTSERVER() {
+        System.err.println("USER SERVICES API CALL LOGS");
+
+        return "Server is Running (userServices)";
+    }
+
     @PostMapping("/singup")
 
     public ResponseEntity<Map<String, Object>> UserSingup(@RequestBody AdminSingupDto userSingup) {
