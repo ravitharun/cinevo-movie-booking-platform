@@ -112,7 +112,7 @@ const stats = [
 function UserHome() {
     const [selectedMovie, setSelectedMovie] = useState<any>(null);
 
-    const [isFetchLoading, setisFetchLoading] = useState<boolean>(false)
+    const [__, setisFetchLoading] = useState<boolean>(false)
 
     const handelGetLivelocation = async () => {
 
@@ -146,7 +146,7 @@ function UserHome() {
 
     return (
         <>
-      
+
 
             <div className="min-h-screen bg-[#10111a] text-white">
                 <UserRoleNavbar />

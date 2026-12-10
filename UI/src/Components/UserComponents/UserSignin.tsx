@@ -51,11 +51,14 @@ function UserSignin() {
 
             if (response?.status == 200) {
 
+                console.log(response)
                 toast.success('Login success ', { id: toastId });
                 sessionStorage.setItem("toekn", response.data.token)
                 localStorage.setItem("user", JSON.stringify(response.data.data))
 
-                return window.location.href = "/explore/home"
+                setTimeout(() => {
+                    return window.location.href = "/explore/home"
+                }, 1500)
 
             }
 
