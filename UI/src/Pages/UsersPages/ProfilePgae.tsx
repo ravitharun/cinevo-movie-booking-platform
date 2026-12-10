@@ -366,7 +366,6 @@ function ProfilePage() {
                                 <Camera size={15} />
                             </button>
                         </div>
-
                         <div className="flex-1">
                             <div className="flex flex-wrap items-center gap-3">
                                 <h2 className="text-2xl font-bold">{user.name}</h2>
