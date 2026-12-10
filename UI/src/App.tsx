@@ -11,9 +11,8 @@ function App() {
 
 
     const test = () => {
-      let user_role = JSON.parse(userInfo)?.Role;
-
-
+      let user_role = JSON?.parse(userInfo)?.Role;
+    
 
       if (user_role == "user" || user_role == "User") {
         return navigate("/explore/home")

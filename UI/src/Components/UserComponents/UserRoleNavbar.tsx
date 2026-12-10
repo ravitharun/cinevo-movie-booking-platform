@@ -39,7 +39,7 @@ function UserRoleNavbar() {
         { id: "Theatres", label: "Theatres", icon: FaTheaterMasks, path: "/explore/Theatres" },
         { id: "GroupBooking", label: "Group Booking", icon: FaUsers, path: "/user/GroupBooking" },
         { id: "Booking", label: "My Bookings", icon: FaTicketAlt, path: "/user/Booking" },
-        { id: "profile", label: "Profile", icon: FaUser, path: "/User/Profile" }
+        { id: "Profile", label: "Profile", icon: FaUser, path: "/User/Profile" }
     ];
 
     const goTo = (id: Number | any) => {
@@ -102,7 +102,7 @@ function UserRoleNavbar() {
                             {navItems.map((item) => {
                                 const Icon = item.icon;
                                 const isActive = item.id === activePage
-
+                                console.log(isActive)
                                 return (
                                     // <Link to={item.path}>
                                     <button

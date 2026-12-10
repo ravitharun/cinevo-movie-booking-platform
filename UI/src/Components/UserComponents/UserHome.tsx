@@ -112,8 +112,8 @@ const stats = [
 function UserHome() {
     const [selectedMovie, setSelectedMovie] = useState<any>(null);
 
-    const [isFetchLoading, setisFetchLoading] = useState<boolean>(false)
-    console.log(isFetchLoading + "isFetchLoadingisFetchLoadingisFetchLoading")
+    const [__, setisFetchLoading] = useState<boolean>(false)
+
     const handelGetLivelocation = async () => {
 
         if ("geolocation" in navigator) {
@@ -146,6 +146,7 @@ function UserHome() {
 
     return (
         <>
+
 
             <div className="min-h-screen bg-[#10111a] text-white">
                 <UserRoleNavbar />
