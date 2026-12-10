@@ -56,9 +56,9 @@ function UserSignin() {
                 sessionStorage.setItem("toekn", response.data.token)
                 localStorage.setItem("user", JSON.stringify(response.data.data))
 
-                // setTimeout(() => {
-                //     return window.location.href = "/explore/home"
-                // }, 1500)
+                setTimeout(() => {
+                    return window.location.href = "/explore/home"
+                }, 1500)
 
             }
 
