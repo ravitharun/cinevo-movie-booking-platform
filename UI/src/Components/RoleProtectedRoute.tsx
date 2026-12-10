@@ -10,7 +10,7 @@ function RoleProtectedRoute({ allowedRoles }: any) {
 
         return <App></App>
     }
-    if (!allowedRoles.includes(JSON.parse(userInfo).Role)) {
+    if (!allowedRoles.includes(JSON.parse(userInfo)?.Role)) {
         return <Navigate to="/unauthorized" replace />;
     }
 

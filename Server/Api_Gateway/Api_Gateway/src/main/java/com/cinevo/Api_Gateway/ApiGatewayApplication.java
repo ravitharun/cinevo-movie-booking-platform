@@ -16,12 +16,11 @@ public class ApiGatewayApplication {
 		SpringApplication.run(ApiGatewayApplication.class, args);
 	}
 
-	// key env
-	@Value("${USER_SERVICE_URL}")
-	private String userServiceUrl;
+@Value("${app.services.user-url}")
+private String userServiceUrl;
 
-	@Value("${ADMIN_SERVICE_URL}")
-	private String adminServiceUrl;
+@Value("${app.services.admin-url}")
+private String adminServiceUrl;
 
 	@Bean
 	public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {

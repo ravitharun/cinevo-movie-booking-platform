@@ -46,7 +46,7 @@ function Unauthorized() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
 
                     <button
-                        onClick={() => navigate(-1)}
+                        onClick={() => window.location.href = "/"}
                         className="w-full sm:w-auto px-7 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition duration-200"
                     >
                         Go Back
