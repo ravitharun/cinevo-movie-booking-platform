@@ -14,6 +14,7 @@ import { logout } from "../../Services/AuthService";
 import { useNavigate } from "react-router-dom";
 
 function ProfilePage() {
+    console.log("user anme")
     const [activeTab, setActiveTab] = useState("Overview");
     const [editing, setEditing] = useState(false);
 

@@ -33,7 +33,7 @@ dependencies {
     // API Gateway - Reactive WebFlux
     implementation 'org.springframework.cloud:spring-cloud-starter-gateway-server-webflux'
     implementation 'me.paulschwarz:spring-dotenv:4.0.0'
-
+implementation 'org.springframework.boot:spring-boot-starter-actuator'
     // Spring Security
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
