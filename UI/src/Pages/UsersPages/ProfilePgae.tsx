@@ -79,7 +79,7 @@ function ProfilePage() {
     ];
 
     const updateUser = (key: any, value: any) => {
-        setUser(prev => ({ ...prev, [key]: value }));
+        setUser((prev: any) => ({ ...prev, [key]: value }));
     };
     const redirect = useNavigate()
     const handleLogout = () => {
@@ -359,7 +359,8 @@ function ProfilePage() {
                     <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
                         <div className="relative w-fit">
                             <div className="w-24 h-24 rounded-2xl bg-violet-600 flex items-center justify-center text-3xl font-bold shadow-lg shadow-violet-900/40">
-                                {user.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase()}
+                                {user.name.split(" ").map((n
+                                    : any) => n[0]).join("").slice(0, 2).toUpperCase()}
                             </div>
                             <button className="absolute -bottom-2 -right-2 p-2 bg-[#10111a] rounded-full border border-white/20 text-violet-400">
                                 <Camera size={15} />
