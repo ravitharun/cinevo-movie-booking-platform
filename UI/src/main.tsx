@@ -9,6 +9,7 @@ import Unauthorized from './Components/unauthorized';
 import NotFound from './Components/AdminComponents/PageNotFound';
 import { createRoot } from 'react-dom/client';
 import "./index.css"
+import ProfilePgae from './Pages/UsersPages/ProfilePgae';
 const AdminLogin = lazy(() => import('./Components/AdminComponents/AdminLogin'));
 const AdminSignUp = lazy(() => import('./Components/AdminComponents/AdminSingUp'));
 const AdminDashBoard = lazy(() => import('./Components/AdminComponents/AdminDashBoard'));
@@ -58,6 +59,9 @@ createRoot(document.getElementById('root')!).render(
             <Route path='/user/Booking' element=
 
               {<Booking />}></Route>
+            <Route path='/user/Profile' element=
+
+              {<ProfilePgae />}></Route>
 
 
 

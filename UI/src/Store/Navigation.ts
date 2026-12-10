@@ -1,7 +1,7 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 import { userInfo } from "../Services/Tokeservices";
-let user_role = JSON.parse(userInfo)?.Role;
+let user_role = JSON?.parse(userInfo)?.Role;
 
 interface CounterState {
     Navigation_page: String;
