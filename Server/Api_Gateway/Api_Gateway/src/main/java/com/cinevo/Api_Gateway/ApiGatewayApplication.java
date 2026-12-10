@@ -1,6 +1,7 @@
 
 package com.cinevo.Api_Gateway;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +16,13 @@ public class ApiGatewayApplication {
 		SpringApplication.run(ApiGatewayApplication.class, args);
 	}
 
+	// key env
+	@Value("${USER_SERVICE_URL}")
+	private String userServiceUrl;
+
+	@Value("${ADMIN_SERVICE_URL}")
+	private String adminServiceUrl;
+
 	@Bean
 	public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
 
@@ -22,11 +30,11 @@ public class ApiGatewayApplication {
 
 				.route("user-service", r -> r
 						.path("/api/user/**")
-						.uri("http://localhost:8082"))
+						.uri(userServiceUrl))
 
-				.route("Admin-Service", r -> r
+				.route("admin-service", r -> r
 						.path("/api/admin/**")
-						.uri("http://localhost:8085"))
+						.uri(adminServiceUrl))
 
 				.build();
 	}
