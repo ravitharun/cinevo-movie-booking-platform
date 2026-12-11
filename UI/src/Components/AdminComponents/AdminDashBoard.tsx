@@ -9,11 +9,7 @@ import {
     // Users,
     IndianRupee,
     // BarChart3,
-    Bell,
-    Search,
-    Menu,
 
-    ChevronDown,
 
     ArrowUpRight,
 

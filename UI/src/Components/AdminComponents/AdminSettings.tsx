@@ -4,7 +4,7 @@ import {
     User, Bell, Shield, Ticket, CreditCard,
     Globe, Save, RotateCcw, ChevronRight,
     Camera, Clock, IndianRupee, Monitor,
-    CheckCircle2, Film, LogOut, Smartphone,
+    CheckCircle2,  LogOut, Smartphone,
     Eye, EyeOff, Menu, Settings, AlertTriangle
 } from "lucide-react";
 
