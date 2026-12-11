@@ -10,6 +10,8 @@ import NotFound from './Components/AdminComponents/PageNotFound';
 import { createRoot } from 'react-dom/client';
 import "./index.css"
 import ProfilePgae from './Pages/UsersPages/ProfilePgae';
+
+const AdminSettings = lazy(() => import('./Components/AdminComponents/AdminSettings'));
 const AdminLogin = lazy(() => import('./Components/AdminComponents/AdminLogin'));
 const AdminSignUp = lazy(() => import('./Components/AdminComponents/AdminSingUp'));
 const AdminDashBoard = lazy(() => import('./Components/AdminComponents/AdminDashBoard'));
@@ -100,6 +102,7 @@ createRoot(document.getElementById('root')!).render(
           <Route element={<RoleProtectedRoute allowedRoles={["Admin"]} />}>
 
             <Route path='/admin/Dashboard' element={<AdminDashBoard />} />
+            <Route path='/admin/Settings' element={<AdminSettings />} />
 
             <Route path='/admin/Theatres' element={<Admin_Theatres />} />
 
