@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
     User, Bell, Shield, Ticket, CreditCard,
     Globe, Save, RotateCcw, ChevronRight,
-    Camera, Clock, IndianRupee, Monitor,
+    Camera, Clock, Monitor,
     CheckCircle2, LogOut, Smartphone,
     Eye, EyeOff, Menu, Settings, AlertTriangle
 } from "lucide-react";
