@@ -3,8 +3,8 @@ import { useState } from "react";
 import {
     User, Bell, Shield, Ticket, CreditCard,
     Globe, Save, RotateCcw, ChevronRight,
-    Camera, Clock, IndianRupee, Monitor,
-    CheckCircle2,  LogOut, Smartphone,
+    Camera, Clock, Monitor,
+    CheckCircle2, LogOut, Smartphone,
     Eye, EyeOff, Menu, Settings, AlertTriangle
 } from "lucide-react";
 
@@ -13,6 +13,8 @@ import { useNavigate } from "react-router-dom";
 import type { AppDispatch, RootState } from "../../Store/store";
 import { useDispatch, useSelector } from "react-redux";
 import { Setnavigation } from "../../Store/Navigation";
+import { userInfo } from "../../Services/Tokeservices";
+import { FaUser } from "react-icons/fa";
 
 // ---------------------------------------------
 // Types
@@ -97,7 +99,7 @@ const initialSettings: SettingsState = {
 };
 
 const initialProfile: ProfileState = {
-    fullName: "Ravi Tharun",
+    fullName: "Ravi Tharuns",
     email: "admin@cinevo.com",
     phone: "+91 98765 43210",
 };
@@ -462,11 +464,11 @@ function AdminSettings() {
 
                     <div>
                         <h4 className="font-semibold text-white">
-                            {profile.fullName}
+                            {JSON.parse(userInfo)?.Full_anme}
                         </h4>
 
                         <p className="mt-1 text-sm text-gray-500">
-                            Super Administrator
+
                         </p>
 
                         <button
@@ -484,25 +486,25 @@ function AdminSettings() {
 
                     <SettingInput
                         label="Full Name"
-                        value={profile.fullName}
+                        value={JSON.parse(userInfo)?.Full_anme || "FullName"}
                         onChange={(v) => updateProfile("fullName", v)}
                     />
 
                     <SettingInput
                         label="Email Address"
-                        value={profile.email}
+                        value={JSON.parse(userInfo)?.email || "email"}
                         onChange={(v) => updateProfile("email", v)}
                     />
 
                     <SettingInput
                         label="Phone Number"
-                        value={profile.phone}
+                        value={JSON.parse(userInfo)?.MobileNumber || "MobileNumber"}
                         onChange={(v) => updateProfile("phone", v)}
                     />
 
                     <SettingInput
                         label="Administrator Role"
-                        value="Super Administrator"
+                        value={JSON.parse(userInfo)?.Role}
                         onChange={() => { }}
                     />
 
@@ -524,7 +526,7 @@ function AdminSettings() {
                         <div className="relative">
                             <input
                                 type={passwordVisible ? "text" : "password"}
-                                value={passwords.current}
+                                value={JSON.parse(userInfo)?.passowrd}
                                 onChange={(e) => {
                                     setPasswords((prev) => ({
                                         ...prev,
@@ -757,10 +759,9 @@ function AdminSettings() {
 
                 <div className="mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#11121c] p-4">
 
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
-                        <IndianRupee size={21} />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-xl font-semibold text-violet-400">
+                        {settings.currency.split(" ")[1]}
                     </div>
-
                     <div>
                         <p className="text-sm font-medium text-white">
                             {settings.currency}
@@ -1006,16 +1007,17 @@ function AdminSettings() {
 
                         <div className="hidden text-right sm:block">
                             <p className="text-sm font-medium text-white">
-                                Ravi Tharun
+                                {JSON.parse(userInfo)?.Full_anme || "Full Name"}
                             </p>
 
                             <p className="text-xs text-gray-500">
-                                Super Administrator
+                                {JSON.parse(userInfo)?.Role || "Role"}
+
                             </p>
                         </div>
 
                         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-500/20 bg-violet-500/15 font-semibold text-violet-300">
-                            RT
+                            {JSON.parse(userInfo)?.Full_anme.split(" ")[0]?.charAt(0) + JSON.parse(userInfo)?.Full_anme.split(" ")[1]?.charAt(0) || <FaUser />}
                         </div>
 
                     </div>
@@ -1116,8 +1118,8 @@ function AdminSettings() {
                                             key={item.id}
                                             onClick={() => setActiveTab(item.id)}
                                             className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition lg:w-full ${active
-                                                    ? "bg-violet-600/15 font-medium text-violet-300"
-                                                    : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
+                                                ? "bg-violet-600/15 font-medium text-violet-300"
+                                                : "text-gray-400 hover:bg-white/[0.04] hover:text-white"
                                                 }`}
                                         >
 
