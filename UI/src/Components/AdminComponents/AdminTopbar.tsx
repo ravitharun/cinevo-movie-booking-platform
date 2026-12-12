@@ -1,6 +1,7 @@
 import { Bell, ChevronDown, Menu, Search } from "lucide-react"
 import type { RootState } from "../../Store/store";
 import { useSelector } from "react-redux";
+import { userInfo } from "../../Services/Tokeservices";
 
 function AdminTopbar({ setShowNotifications, showNotifications, setSidebarOpen }: any) {
     const count = useSelector((state: RootState) => state.counter);
@@ -62,8 +63,10 @@ function AdminTopbar({ setShowNotifications, showNotifications, setSidebarOpen }
                             RA
                         </div>
                         <div className="hidden sm:block">
-                            <p className="text-sm font-semibold">Ravi Admin</p>
-                            <p className="text-[10px] text-gray-500">Theatre Admin</p>
+                            <p className="text-sm font-semibold">                                {JSON.parse(userInfo)?.Full_anme || "Full Name"}
+                            </p>
+                            <p className="text-[10px] text-gray-500">Theatre                                 {JSON.parse(userInfo)?.Role || "Role"}
+                            </p>
                         </div>
                         <ChevronDown size={15} className="hidden sm:block text-gray-500" />
                     </div>

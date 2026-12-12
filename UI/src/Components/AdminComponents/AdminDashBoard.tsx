@@ -27,6 +27,7 @@ import {
 } from "recharts";
 import AdminSidebar from "./AdminSidebar";
 import AdminTopbar from "./AdminTopbar";
+import { userInfo } from "../../Services/Tokeservices";
 
 ;
 
@@ -160,7 +161,8 @@ function AdminDashBoard() {
                     Sunday, November 8, 2026
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold mt-2">
-                    Welcome back, Ravi! 👋
+                    Welcome back,                                 {JSON.parse(userInfo)?.Full_anme || "Full Name"}
+                    ! 👋
                 </h2>
                 <p className="text-gray-400 text-sm mt-2">
                     Here's what's happening with your cinema business today.
