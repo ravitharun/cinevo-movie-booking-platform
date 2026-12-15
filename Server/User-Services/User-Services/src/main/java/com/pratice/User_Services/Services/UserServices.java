@@ -5,9 +5,11 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 
 import com.pratice.User_Services.Config.Password;
 import com.pratice.User_Services.DTO.AdminSingupDto;
@@ -15,6 +17,8 @@ import com.pratice.User_Services.DTO.UserSingupDto;
 import com.pratice.User_Services.Entity.UserEntity;
 import com.pratice.User_Services.Repositry.AdminRepostry;
 import com.pratice.User_Services.Repositry.UserRepostry;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class UserServices {
@@ -25,13 +29,16 @@ public class UserServices {
     public UserRepostry UserRepostry;
     @Autowired
     public Password passwordHash;
+    @Autowired
+    public RestClient restClientApi;
 
     @Autowired
     JwtService jwt;
+    @Value("${admin.service.url}")
+    private String adminServiceUrl;
 
-    // @Autowired
-    // UserSigninDto userSigninDto;
     // new account creation
+    @Transactional
     public ResponseEntity<Map<String, Object>> SingUp(AdminSingupDto userSingup) {
         Map<String, Object> m = new HashMap<>();
         try {
@@ -99,6 +106,8 @@ public class UserServices {
 
                 return ResponseEntity.status(HttpStatus.OK).body(m);
             }
+            // Admin ApplicationSetting And Admin AccountCreation
+            // Admin AccountCreation
             user.setUseremail(userSingup.getEmail());
             user.setCity(userSingup.getCity());
             user.setUsername(userSingup.getFull_anme());
@@ -110,13 +119,26 @@ public class UserServices {
             user.setState(userSingup.getState());
 
             user = userRepostry.save(user);
+            System.err.println("user");
+            System.err.println("user");
+            // Admin ApplicationSetting api to Admin services.
+            restClientApi.post()
+                    .uri(adminServiceUrl + "/api/Setting/Admin/ApplicationSetting")
+                    .body(user.getUserid())
+                    .retrieve()
+                    .body(String.class);
+
+            // Sucess Response
             m.put("message", "Admin registered successfully");
             m.put("status", HttpStatus.OK);
             m.put("user", user);
 
             return ResponseEntity.status(HttpStatus.OK).body(m);
         } catch (Exception e) {
-            System.err.println(e.getLocalizedMessage() + "THARUNTHARUN");
+            System.err.println(e.getMessage() + "THARUNTHARUN");
+            m.put("message", e.getMessage());
+            m.put("status", HttpStatus.INTERNAL_SERVER_ERROR);
+
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(m);
         }
     }
@@ -137,7 +159,7 @@ public class UserServices {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
             }
             boolean isMatch = passwordHash.Password_hash().matches(
-                
+
                     userpassword,
                     u.get(0).getPassowrd());
             if (u.get(0).getUseremail().equals(useremail) && u.get(0).getuserRole().equals(UserRole) && isMatch) {
