@@ -19,17 +19,24 @@ import com.pratice.Admin_Service.entity.ApplicationSecurity;
 import com.pratice.Admin_Service.entity.BookingSetting;
 import com.pratice.Admin_Service.entity.PaymentsRefundSetting;
 
+import jakarta.transaction.Transactional;
+
 /**
  * AdminApplicationServices
  */
 
 @Service
+@Transactional
 public class AdminApplicationServices {
 
     @Autowired
     private ApplicationNotificationRepo applicationNotificationRepo;
+    // @Autowired
+    @Autowired
     private BookingSettingRepo BookingSettingRepo;
+    @Autowired
     private PaymentsRefundSettingRepo PaymentsRefundSettingRepo;
+    @Autowired
     private ApplicationSecurityRepo ApplicationSecurityRepo;
 
     // create the admin application setting
