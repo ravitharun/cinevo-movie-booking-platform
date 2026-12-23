@@ -117,7 +117,7 @@ public class UserServices {
             user.setTheatreAddress(userSingup.getTheatreAddress());
             user.setTheatreName(userSingup.getTheatreName());
             user.setState(userSingup.getState());
-
+            // 
             user = userRepostry.save(user);
             System.err.println("user");
             System.err.println("user");

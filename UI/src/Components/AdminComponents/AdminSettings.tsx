@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     User, Bell, Shield, Ticket, CreditCard,
     Globe, Save, RotateCcw, ChevronRight,
@@ -15,6 +15,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Setnavigation } from "../../Store/Navigation";
 import { userInfo } from "../../Services/Tokeservices";
 import { FaUser } from "react-icons/fa";
+import { axiosInstance } from "../../Services/AdminServices";
+import axios from "axios";
 
 // ---------------------------------------------
 // Types
@@ -215,9 +217,8 @@ function SettingToggle({
     );
 }
 
-// ---------------------------------------------
 // Reusable section component
-// ---------------------------------------------
+
 
 function SettingSection({
     title,
@@ -245,9 +246,7 @@ function SettingSection({
     );
 }
 
-// =============================================
 // MAIN COMPONENT
-// =============================================
 
 function AdminSettings() {
 
@@ -277,6 +276,39 @@ function AdminSettings() {
         newPassword: "",
         confirmPassword: "",
     });
+    const [appSetting, setappsetting] = useState([])
+
+
+    useEffect(() => {
+        const FetchApplicationSetting = async () => {
+
+            try {
+                const response = await axiosInstance.get("/admin/api/admin/settings", {
+                    params: {
+                        userid: JSON.parse(userInfo)?.Userid
+                    }
+                })
+                // console.log(response.data.settings)
+                setappsetting(response?.data?.setting)
+            } catch (error: any) {
+                console.log(error?.response?.data?.message + "err")
+                if (error?.response?.status === 400) {
+                    alert("Bad Request: Something is missing");
+                } else if (error?.response?.status === 401) {
+                    alert("Unauthorized: Please login again");
+                } else if (error?.response?.status === 404) {
+                    alert("Requested resource not found");
+                } else if (error?.response?.status >= 500) {
+                    alert("Internal server error");
+                } else {
+                    alert("Something went wrong");
+                }
+
+            }
+        }
+        FetchApplicationSetting()
+    }, [])
+
 
     const currentTab = navigation.find(
         (item) => item.id === activeTab

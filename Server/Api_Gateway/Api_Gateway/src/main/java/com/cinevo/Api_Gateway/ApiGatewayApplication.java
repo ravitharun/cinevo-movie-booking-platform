@@ -5,15 +5,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import org.springframework.web.bind.annotation.CrossOrigin;
+
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 
 @SpringBootApplication
-@CrossOrigin(origins = {
-		"https://cinevo-teal.vercel.app",
-		"https://cinevo-git-testing-tharuns-projects-580f6be0.vercel.app"
-})
+
 public class ApiGatewayApplication {
 
 	public static void main(String[] args) {
@@ -34,9 +31,9 @@ public class ApiGatewayApplication {
 				.route("user-service", r -> r
 						.path("/api/user/**")
 						.uri(userServiceUrl))
-
 				.route("admin-service", r -> r
 						.path("/api/admin/**")
+						.filters(f -> f.stripPrefix(2))
 						.uri(adminServiceUrl))
 
 				.build();
