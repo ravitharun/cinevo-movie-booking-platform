@@ -276,7 +276,8 @@ function AdminSettings() {
         newPassword: "",
         confirmPassword: "",
     });
-    const [appSetting, setappsetting] = useState([])
+    const [appSetting, setappsetting] = useState<any>([])
+
 
 
     useEffect(() => {
@@ -289,7 +290,7 @@ function AdminSettings() {
                     }
                 })
                 // console.log(response.data.settings)
-                setappsetting(response?.data?.setting)
+                setappsetting(response?.data?.settings)
             } catch (error: any) {
                 console.log(error?.response?.data?.message + "err")
                 if (error?.response?.status === 400) {
@@ -308,7 +309,7 @@ function AdminSettings() {
         }
         FetchApplicationSetting()
     }, [])
-
+    console.log(appSetting)
 
     const currentTab = navigation.find(
         (item) => item.id === activeTab
@@ -396,19 +397,19 @@ function AdminSettings() {
 
                     <SettingInput
                         label="Platform Name"
-                        value={settings.platformName}
+                        value={appSetting?.platformName}
                         onChange={(v) => updateSetting("platformName", v)}
                     />
 
                     <SettingInput
                         label="Support Email"
-                        value={settings.supportEmail}
+                        value={appSetting?.supportEmail}
                         onChange={(v) => updateSetting("supportEmail", v)}
                     />
 
                     <SettingSelect
                         label="Default Language"
-                        value={settings.language}
+                        value={appSetting?.language}
                         options={[
                             "English",
                             "Hindi",
@@ -421,7 +422,7 @@ function AdminSettings() {
 
                     <SettingSelect
                         label="Timezone"
-                        value={settings.timezone}
+                        value={appSetting?.timezone}
                         options={[
                             "Asia/Kolkata",
                             "Asia/Dubai",
@@ -441,7 +442,7 @@ function AdminSettings() {
                 <SettingToggle
                     label="Dark Mode"
                     description="Use dark appearance across the admin dashboard."
-                    checked={settings.darkMode}
+                    checked={appSetting?.darkMode}
                     onChange={(v) => updateSetting("darkMode", v)}
                 />
             </SettingSection>
@@ -453,11 +454,11 @@ function AdminSettings() {
                 <SettingToggle
                     label="Maintenance Mode"
                     description="Temporarily restrict customer access to the platform."
-                    checked={settings.maintenanceMode}
+                    checked={appSetting?.maintenanceMode}
                     onChange={(v) => updateSetting("maintenanceMode", v)}
                 />
 
-                {settings.maintenanceMode && (
+                {appSetting?.maintenanceMode && (
                     <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/[0.06] p-4">
                         <AlertTriangle className="mt-0.5 shrink-0 text-amber-400" size={19} />
                         <p className="text-xs leading-5 text-amber-300">
@@ -629,35 +630,35 @@ function AdminSettings() {
             <SettingToggle
                 label="Email Notifications"
                 description="Receive important platform updates through email."
-                checked={settings.emailNotifications}
+                checked={appSetting?.email_Notififaction}
                 onChange={(v) => updateSetting("emailNotifications", v)}
             />
 
             <SettingToggle
                 label="New Booking Alerts"
                 description="Get notified whenever a customer books movie tickets."
-                checked={settings.bookingAlerts}
+                checked={appSetting?.new_bokking_alerts}
                 onChange={(v) => updateSetting("bookingAlerts", v)}
             />
 
             <SettingToggle
                 label="Cancellation Alerts"
                 description="Receive customer booking cancellation notifications."
-                checked={settings.cancellationAlerts}
+                checked={appSetting?.cancellation_alerts}
                 onChange={(v) => updateSetting("cancellationAlerts", v)}
             />
 
             <SettingToggle
                 label="Payment Alerts"
                 description="Get notifications about successful and failed payments."
-                checked={settings.paymentAlerts}
+                checked={appSetting?.payment_alerts}
                 onChange={(v) => updateSetting("paymentAlerts", v)}
             />
 
             <SettingToggle
                 label="Theatre Registration Alerts"
                 description="Get notified about new theatre registration requests."
-                checked={settings.theatreAlerts}
+                checked={appSetting?.theater_regstrion_alerts}
                 onChange={(v) => updateSetting("theatreAlerts", v)}
             />
 
@@ -681,21 +682,21 @@ function AdminSettings() {
                     <SettingInput
                         label="Maximum Tickets Per Booking"
                         type="number"
-                        value={settings.maxTickets}
+                        value={appSetting?.max_tickets_per_booking}
                         onChange={(v) => updateSetting("maxTickets", Number(v))}
                     />
 
                     <SettingInput
                         label="Seat Lock Duration (Minutes)"
                         type="number"
-                        value={settings.seatLockDuration}
+                        value={appSetting?.seat_lock_duration_min}
                         onChange={(v) => updateSetting("seatLockDuration", Number(v))}
                     />
 
                     <SettingInput
                         label="Cancellation Window (Hours)"
                         type="number"
-                        value={settings.cancellationWindow}
+                        value={appSetting?.cancellation_window_hour}
                         onChange={(v) => updateSetting("cancellationWindow", Number(v))}
                     />
 
@@ -711,7 +712,7 @@ function AdminSettings() {
                 <SettingToggle
                     label="Allow Booking Cancellation"
                     description="Allow customers to cancel eligible bookings."
-                    checked={settings.allowCancellation}
+                    checked={appSetting?.allow_booking_cancellation}
                     onChange={(v) => updateSetting("allowCancellation", v)}
                 />
 
@@ -739,7 +740,7 @@ function AdminSettings() {
 
                         <div className="mt-4 flex flex-wrap items-center gap-3">
                             <span className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-2 text-sm text-violet-300">
-                                {settings.seatLockDuration} Minutes
+                                {appSetting?.seatLockDuration} Minutes
                             </span>
 
                             <span className="text-xs text-gray-500">
@@ -771,7 +772,7 @@ function AdminSettings() {
 
                     <SettingSelect
                         label="Default Currency"
-                        value={settings.currency}
+                        value={appSetting?.currency}
                         options={[
                             "INR (₹)",
                             "USD ($)",
@@ -783,7 +784,7 @@ function AdminSettings() {
                     <SettingInput
                         label="Convenience Fee (₹)"
                         type="number"
-                        value={settings.convenienceFee}
+                        value={appSetting?.convenience_fee}
                         onChange={(v) => updateSetting("convenienceFee", Number(v))}
                     />
 
@@ -792,11 +793,11 @@ function AdminSettings() {
                 <div className="mt-5 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-[#11121c] p-4">
 
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10 text-xl font-semibold text-violet-400">
-                        {settings.currency.split(" ")[1]}
+                        {appSetting?.default_currency.split(" ")[0]}
                     </div>
                     <div>
                         <p className="text-sm font-medium text-white">
-                            {settings.currency}
+                            {appSetting?.default_currency}
                         </p>
 
                         <p className="mt-1 text-xs text-gray-500">
@@ -816,7 +817,7 @@ function AdminSettings() {
                 <SettingToggle
                     label="Allow Refunds"
                     description="Enable refunds for eligible cancelled bookings."
-                    checked={settings.allowRefunds}
+                    checked={appSetting?.allowRefunds}
                     onChange={(v) => updateSetting("allowRefunds", v)}
                 />
 
@@ -840,7 +841,7 @@ function AdminSettings() {
                 <SettingToggle
                     label="Two-Factor Authentication"
                     description="Require additional verification during login."
-                    checked={settings.twoFactor}
+                    checked={appSetting?.twoFactor}
                     onChange={(v) => updateSetting("twoFactor", v)}
                 />
 
@@ -848,7 +849,7 @@ function AdminSettings() {
 
                     <SettingSelect
                         label="Automatic Session Timeout"
-                        value={String(settings.sessionTimeout)}
+                        value={String(appSetting?.sessionTimeout)}
                         options={[
                             "15",
                             "30",
@@ -1187,7 +1188,7 @@ function AdminSettings() {
                                 </div>
 
                                 <p className="text-xs leading-5 text-gray-500">
-                                    Contact support if you need assistance with your platform settings.
+                                    Contact support if you need assistance with your platform appSetting?.
                                 </p>
 
                                 <button
